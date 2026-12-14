@@ -1,0 +1,14 @@
+{
+  "description": "Manual overrides for unusual closure days (NFR-03) and manager item overrides (FR-05).",
+  "closure_days": [
+    {
+      "service_date": "2026-09-21",
+      "meal_slot": "ALL",
+      "reason": "Campus water-main maintenance half-day closure (manual manager correction per NFR-03)",
+      "exclude_from_training": true,
+      "force_prep_zero": false,
+      "approved_by": "Canteen Manager"
+    }
+  ],
+  "manager_item_overrides": []
+}

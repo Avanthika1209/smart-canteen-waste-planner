@@ -1,0 +1,4 @@
+policy_name,policy_column,total_prepared_units,total_waste_units,total_shortage_units,stockout_services,service_count,stockout_rate_pct,fill_rate_pct,waste_cost_inr,lost_sales_cost_inr,total_mismatch_cost_inr
+Policy 1: Naive Rolling Baseline,policy_naive_qty,8892,774,1755,57,105,54.29,82.22,28526.0,85650.0,114176.0
+Policy 2: Conservative Zero-Waste (P25),policy_low_waste_qty,8587,556,1842,59,105,56.19,81.34,18922.0,91916.0,110838.0
+Policy 3: Censor-Aware Newsvendor (ML),policy_newsvendor_qty,9977,1204,1100,43,105,40.95,88.86,41192.0,53410.0,94602.0

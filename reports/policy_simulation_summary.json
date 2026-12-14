@@ -1,0 +1,62 @@
+{
+  "time_horizon": {
+    "start_date": "2026-10-06",
+    "end_date": "2026-10-12",
+    "active_days": 7,
+    "active_item_slot_services": 105
+  },
+  "cost_and_assumptions": {
+    "currency": "INR",
+    "shortage_penalty_multiplier": 1.0,
+    "demand_evaluation_basis": "latent_unconstrained_demand (synthetic audit truth)",
+    "waste_cost_formula": "unit_cost + disposal_cost - salvage_value (salvage=0 for shelf_life_slots=1)",
+    "shortage_cost_formula": "(selling_price - unit_cost) + goodwill_penalty * shortage_penalty_multiplier",
+    "food_safety_constraint_nfr01": "Single-service items strictly discarded after service; prep capped at max_batch_capacity."
+  },
+  "policies": [
+    {
+      "policy_name": "Policy 1: Naive Rolling Baseline",
+      "policy_column": "policy_naive_qty",
+      "total_prepared_units": 8892,
+      "total_waste_units": 774,
+      "total_shortage_units": 1755,
+      "stockout_services": 57,
+      "service_count": 105,
+      "stockout_rate_pct": 54.29,
+      "fill_rate_pct": 82.22,
+      "waste_cost_inr": 28526.0,
+      "lost_sales_cost_inr": 85650.0,
+      "total_mismatch_cost_inr": 114176.0
+    },
+    {
+      "policy_name": "Policy 2: Conservative Zero-Waste (P25)",
+      "policy_column": "policy_low_waste_qty",
+      "total_prepared_units": 8587,
+      "total_waste_units": 556,
+      "total_shortage_units": 1842,
+      "stockout_services": 59,
+      "service_count": 105,
+      "stockout_rate_pct": 56.19,
+      "fill_rate_pct": 81.34,
+      "waste_cost_inr": 18922.0,
+      "lost_sales_cost_inr": 91916.0,
+      "total_mismatch_cost_inr": 110838.0
+    },
+    {
+      "policy_name": "Policy 3: Censor-Aware Newsvendor (ML)",
+      "policy_column": "policy_newsvendor_qty",
+      "total_prepared_units": 9977,
+      "total_waste_units": 1204,
+      "total_shortage_units": 1100,
+      "stockout_services": 43,
+      "service_count": 105,
+      "stockout_rate_pct": 40.95,
+      "fill_rate_pct": 88.86,
+      "waste_cost_inr": 41192.0,
+      "lost_sales_cost_inr": 53410.0,
+      "total_mismatch_cost_inr": 94602.0
+    }
+  ],
+  "net_savings_vs_naive_baseline_inr": 19574.0,
+  "net_savings_vs_naive_baseline_pct": 17.14
+}

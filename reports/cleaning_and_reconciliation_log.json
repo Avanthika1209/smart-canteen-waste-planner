@@ -1,0 +1,125 @@
+{
+  "total_rows": 630,
+  "unique_dates": 42,
+  "date_range": [
+    "2026-09-01",
+    "2026-10-12"
+  ],
+  "missingness_before": {
+    "service_date": 0,
+    "meal_slot": 0,
+    "item_id": 0,
+    "item_name": 0,
+    "units_prepared": 0,
+    "units_sold": 0,
+    "leftover_units": 0,
+    "other_disposal_units": 0,
+    "disposal_reason": 628,
+    "price_band": 0,
+    "event_flag": 0,
+    "day_type": 0,
+    "exam_flag": 0,
+    "weather": 2,
+    "temp_c": 2,
+    "rain_flag": 0,
+    "closure_flag": 0,
+    "notes": 598
+  },
+  "cleaning_events": [
+    {
+      "field": "meal_slot",
+      "action": "strip_and_lowercase",
+      "rows_affected": 2
+    },
+    {
+      "field": "price_band",
+      "action": "strip_and_lowercase",
+      "rows_affected": 1
+    },
+    {
+      "field": "temp_c",
+      "action": "same_day_median_imputation",
+      "rows_affected": 2
+    },
+    {
+      "field": "weather",
+      "action": "same_day_mode_imputation",
+      "rows_affected": 1
+    }
+  ],
+  "reconciliation_summary": {
+    "PASS": 626,
+    "PASS_WITH_DOCUMENTED_DISPOSAL": 2,
+    "DISCREPANCY": 2
+  },
+  "discrepancy_rows": [
+    {
+      "service_date_str": "2026-09-10",
+      "meal_slot": "breakfast",
+      "item_id": "ITEM-03",
+      "units_prepared": 141,
+      "units_sold": 136,
+      "leftover_units": 0,
+      "other_disposal_units": 0,
+      "reconciliation_diff": 5,
+      "notes": "Count sheet smudge"
+    },
+    {
+      "service_date_str": "2026-09-24",
+      "meal_slot": "lunch",
+      "item_id": "ITEM-06",
+      "units_prepared": 101,
+      "units_sold": 97,
+      "leftover_units": 0,
+      "other_disposal_units": 0,
+      "reconciliation_diff": 4,
+      "notes": "POS sync lag suspect"
+    }
+  ],
+  "closure_excluded_rows": 15,
+  "total_censored_rows": 240,
+  "censoring_rate_overall": 0.3902,
+  "censoring_by_item": [
+    {
+      "item_id": "ITEM-01",
+      "censored_services": 18,
+      "total_services": 82,
+      "censoring_rate": 0.21951219512195122
+    },
+    {
+      "item_id": "ITEM-02",
+      "censored_services": 39,
+      "total_services": 123,
+      "censoring_rate": 0.3170731707317073
+    },
+    {
+      "item_id": "ITEM-03",
+      "censored_services": 62,
+      "total_services": 123,
+      "censoring_rate": 0.5040650406504065
+    },
+    {
+      "item_id": "ITEM-04",
+      "censored_services": 45,
+      "total_services": 82,
+      "censoring_rate": 0.5487804878048781
+    },
+    {
+      "item_id": "ITEM-05",
+      "censored_services": 18,
+      "total_services": 82,
+      "censoring_rate": 0.21951219512195122
+    },
+    {
+      "item_id": "ITEM-06",
+      "censored_services": 58,
+      "total_services": 123,
+      "censoring_rate": 0.4715447154471545
+    }
+  ],
+  "split_counts": {
+    "train": 420,
+    "val": 105,
+    "test": 105
+  }
+}

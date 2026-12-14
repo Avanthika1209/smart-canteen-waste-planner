@@ -1,0 +1,19 @@
+service_date,meal_slot,item_id,item_name,observer_id,stockout_observed,stockout_time,queue_turnaways_observed,spot_count_estimated_demand
+2026-09-14,lunch,ITEM-01,Veg Pulao Bowl,OBS-MGR-01,1,13:15,1,148
+2026-09-14,breakfast,ITEM-02,Paneer Wrap,OBS-MGR-01,0,None,0,34
+2026-09-14,lunch,ITEM-02,Paneer Wrap,OBS-MGR-01,0,None,0,82
+2026-09-14,breakfast,ITEM-03,Masala Dosa,OBS-MGR-01,1,09:40,10,139
+2026-09-14,lunch,ITEM-03,Masala Dosa,OBS-MGR-01,0,None,0,89
+2026-09-14,lunch,ITEM-04,Chicken Biryani,OBS-MGR-01,1,13:15,11,127
+2026-09-14,lunch,ITEM-05,Curd Rice Cup,OBS-MGR-01,0,None,0,75
+2026-09-14,breakfast,ITEM-06,Filter Coffee & Bun,OBS-MGR-01,0,None,0,125
+2026-09-14,lunch,ITEM-06,Filter Coffee & Bun,OBS-MGR-01,1,13:15,14,111
+2026-10-01,lunch,ITEM-01,Veg Pulao Bowl,OBS-STU-02,0,None,0,83
+2026-10-01,breakfast,ITEM-02,Paneer Wrap,OBS-STU-02,0,None,0,41
+2026-10-01,lunch,ITEM-02,Paneer Wrap,OBS-STU-02,0,None,0,55
+2026-10-01,breakfast,ITEM-03,Masala Dosa,OBS-STU-02,0,None,0,114
+2026-10-01,lunch,ITEM-03,Masala Dosa,OBS-STU-02,0,None,0,96
+2026-10-01,lunch,ITEM-04,Chicken Biryani,OBS-STU-02,0,None,0,121
+2026-10-01,lunch,ITEM-05,Curd Rice Cup,OBS-STU-02,0,None,0,69
+2026-10-01,breakfast,ITEM-06,Filter Coffee & Bun,OBS-STU-02,0,None,0,141
+2026-10-01,lunch,ITEM-06,Filter Coffee & Bun,OBS-STU-02,0,None,0,91

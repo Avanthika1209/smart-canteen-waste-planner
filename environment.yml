@@ -1,0 +1,14 @@
+name: smart-canteen-planner
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy>=1.26
+  - pandas>=2.2
+  - scipy>=1.14
+  - flask>=3.0
+  - flask-cors>=4.0
+  - pillow>=10.0
+  - reportlab>=4.0
+  - pytest>=8.0

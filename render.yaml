@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: smart-canteen-waste-planner
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.11
+      - key: CANTEEN_SECRET_KEY
+        generateValue: true

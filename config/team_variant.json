@@ -1,0 +1,96 @@
+{
+  "project_code": "ML-05",
+  "project_title": "Smart Canteen Food Waste Planner",
+  "team_id": "TEAM-ML05-A1",
+  "student_ids": ["STU-2026-014", "STU-2026-029"],
+  "mentor_name": "Prof. A. Menon",
+  "variant_name": "Campus North Canteen — High-Turnover Perishables & Exam Surge",
+  "random_seed": 20261005,
+  "time_horizon_days": 42,
+  "split_config": {
+    "train_days": 28,
+    "val_days": 7,
+    "test_days": 7
+  },
+  "default_shortage_goodwill_multiplier": 1.0,
+  "items": [
+    {
+      "item_id": "ITEM-01",
+      "item_name": "Veg Pulao Bowl",
+      "category": "Main Rice",
+      "price_band": "medium",
+      "unit_cost": 32.0,
+      "selling_price": 65.0,
+      "disposal_cost": 3.0,
+      "goodwill_penalty": 20.0,
+      "shelf_life_slots": 1,
+      "max_batch_capacity": 240,
+      "perishability_tier": "high"
+    },
+    {
+      "item_id": "ITEM-02",
+      "item_name": "Paneer Wrap",
+      "category": "Handheld",
+      "price_band": "high",
+      "unit_cost": 45.0,
+      "selling_price": 90.0,
+      "disposal_cost": 4.0,
+      "goodwill_penalty": 25.0,
+      "shelf_life_slots": 1,
+      "max_batch_capacity": 180,
+      "perishability_tier": "high"
+    },
+    {
+      "item_id": "ITEM-03",
+      "item_name": "Masala Dosa",
+      "category": "Hot Griddle",
+      "price_band": "low",
+      "unit_cost": 18.0,
+      "selling_price": 45.0,
+      "disposal_cost": 2.0,
+      "goodwill_penalty": 18.0,
+      "shelf_life_slots": 1,
+      "max_batch_capacity": 260,
+      "perishability_tier": "medium"
+    },
+    {
+      "item_id": "ITEM-04",
+      "item_name": "Chicken Biryani",
+      "category": "Premium Main",
+      "price_band": "high",
+      "unit_cost": 68.0,
+      "selling_price": 130.0,
+      "disposal_cost": 6.0,
+      "goodwill_penalty": 35.0,
+      "shelf_life_slots": 1,
+      "max_batch_capacity": 190,
+      "perishability_tier": "high"
+    },
+    {
+      "item_id": "ITEM-05",
+      "item_name": "Curd Rice Cup",
+      "category": "Chilled Side",
+      "price_band": "low",
+      "unit_cost": 16.0,
+      "selling_price": 38.0,
+      "disposal_cost": 2.0,
+      "goodwill_penalty": 12.0,
+      "shelf_life_slots": 1,
+      "max_batch_capacity": 200,
+      "perishability_tier": "high"
+    },
+    {
+      "item_id": "ITEM-06",
+      "item_name": "Filter Coffee & Bun",
+      "category": "Combo Snack",
+      "price_band": "low",
+      "unit_cost": 14.0,
+      "selling_price": 35.0,
+      "disposal_cost": 1.5,
+      "goodwill_penalty": 14.0,
+      "shelf_life_slots": 2,
+      "max_batch_capacity": 280,
+      "perishability_tier": "low"
+    }
+  ]
+}

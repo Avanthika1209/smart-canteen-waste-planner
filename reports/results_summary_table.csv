@@ -1,0 +1,7 @@
+split,model,uncensored_mae,uncensored_rmse,uncensored_mape_pct,uncensored_bias,latent_demand_mae,latent_demand_rmse,censored_subset_mae
+validation,baseline,12.021,16.811,18.32,7.423,17.293,23.908,27.566
+validation,censor_aware_ridge,13.704,17.049,22.44,8.898,17.252,21.807,23.896
+validation,poisson_glm,12.308,15.95,19.48,9.386,16.003,20.938,22.955
+test,baseline,15.463,19.156,25.51,10.262,24.136,32.179,35.7
+test,censor_aware_ridge,15.898,18.976,26.84,13.453,22.384,29.121,31.03
+test,poisson_glm,16.836,20.175,27.8,14.115,22.012,28.283,28.912

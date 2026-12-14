@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML-05 | Smart Canteen Food Waste Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="badge">PROJECT {{ variant.project_code }} · MODEL {{ model_version }}</div>
+      <h1>Smart Canteen Food Waste Planner</h1>
+      <p class="subtitle">{{ variant.variant_name }} · Team: {{ variant.team_id }} · Mentor: {{ variant.mentor_name }}</p>
+    </div>
+    <div class="topbar-right">
+      <div class="safety-banner">
+        <strong>NFR-01 Notice:</strong> Decision-support only. No automated food-safety judgments. Manager verifies physical freshness &amp; holding limits.
+      </div>
+      <div class="user-bar">
+        <span class="user-pill">{{ current_user.display_name }} ({{ current_user.username }})</span>
+        <a href="{{ url_for('logout') }}" class="btn-logout">Sign Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-row" id="kpiRow">
+      <div class="kpi-card"><span class="kpi-label">Selected Model</span><strong id="kpiModel">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Holdout Latent MAE</span><strong id="kpiMae">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">80% Interval Coverage</span><strong id="kpiCov">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">7-Day Policy Savings</span><strong id="kpiSavings">-</strong></div>
+      <div class="kpi-card"><span class="kpi-label">Reconciliation Discrepancies</span><strong id="kpiDisc">-</strong></div>
+    </section>
+
+    <section class="grid-two">
+      <div class="panel">
+        <h2>1. Next-Service Prep Planner &amp; Manager Override (FR-03, FR-05)</h2>
+        <div class="controls-grid">
+          <label>Service Date <input type="date" id="fcDate" value="2026-10-13" /></label>
+          <label>Meal Slot
+            <select id="fcSlot">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch" selected>Lunch</option>
+              <option value="dinner">Dinner</option>
+            </select>
+          </label>
+          <label>Day Type
+            <select id="fcDayType">
+              <option value="weekday" selected>Weekday</option>
+              <option value="weekend">Weekend</option>
+              <option value="exam">Exam</option>
+              <option value="closure">Closure (NFR-03)</option>
+            </select>
+          </label>
+          <label>Temp (°C) <input type="number" id="fcTemp" value="27" step="0.5" min="10" max="45" /></label>
+          <label class="checkbox-label"><input type="checkbox" id="fcEvent" /> Campus Event (AT-02)</label>
+          <label class="checkbox-label"><input type="checkbox" id="fcExam" /> Exam Period</label>
+          <label class="checkbox-label"><input type="checkbox" id="fcRain" /> Rainy Weather</label>
+          <label class="checkbox-label"><input type="checkbox" id="fcClosure" /> Unusual Closure (NFR-03)</label>
+        </div>
+
+        <div class="slider-row">
+          <label for="shortageMult">Shortage Penalty Multiplier (AT-03 / CP-5): <strong id="shortageMultVal">1.0x</strong></label>
+          <input type="range" id="shortageMult" min="0.2" max="3.0" step="0.1" value="1.0" />
+          <button id="runForecastBtn" class="btn-primary">Update Prep Advice</button>
+        </div>
+
+        <div id="forecastError" class="error-box" hidden></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Forecast P50 [P10–P90]</th>
+                <th>Critical Ratio</th>
+                <th>Shelf Life (Slots)</th>
+                <th>Recommended Qty</th>
+                <th>Manager Override</th>
+                <th>Exp. Waste / Shortage (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="forecastTableBody"></tbody>
+          </table>
+        </div>
+        <div class="summary-strip" id="forecastTotals"></div>
+      </div>
+
+      <div class="panel">
+        <h2>2. Three-Policy Cost Simulator (FR-04 &amp; NFR-02)</h2>
+        <p class="muted">Simulates 7-day holdout horizon under explicit waste, disposal, lost-margin, and goodwill penalty assumptions.</p>
+        <div id="policyCards" class="policy-list"></div>
+        <div class="assumptions-box" id="assumptionsBox"></div>
+
+        <h3>3. Unusual Closure Day Correction (NFR-03)</h3>
+        <div class="closure-form">
+          <input type="date" id="clsDate" value="2026-10-14" />
+          <select id="clsSlot">
+            <option value="ALL">ALL slots</option>
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+          </select>
+          <input type="text" id="clsReason" placeholder="Closure reason (e.g. Campus holiday)" />
+          <button id="addClosureBtn" class="btn-secondary">Log Closure Override</button>
+        </div>
+        <ul id="closureList" class="mini-list"></ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>4. Inventory Reconciliation Ledger &amp; Spot-Count Verification (FR-01, CP-1)</h2>
+      <div class="filter-row">
+        <button class="btn-chip active" data-status="">All Recent</button>
+        <button class="btn-chip" data-status="DISCREPANCY">Discrepancies Only</button>
+        <button class="btn-chip" data-status="PASS_WITH_DOCUMENTED_DISPOSAL">Documented Disposals</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Slot</th>
+              <th>Item</th>
+              <th>Prepared</th>
+              <th>Sold</th>
+              <th>Leftover</th>
+              <th>Other Disposal</th>
+              <th>Diff</th>
+              <th>Status</th>
+              <th>Censoring Note</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

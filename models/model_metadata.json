@@ -1,0 +1,129 @@
+{
+  "version": "v1.0.0",
+  "trained_at_utc": "2026-12-14T16:48:16.613514+00:00",
+  "selected_model": "poisson_glm",
+  "metrics_summary": {
+    "validation": {
+      "baseline": {
+        "uncensored_mae": 12.021,
+        "uncensored_rmse": 16.811,
+        "uncensored_mape_pct": 18.32,
+        "uncensored_bias": 7.423,
+        "latent_demand_mae": 17.293,
+        "latent_demand_rmse": 23.908,
+        "censored_subset_mae": 27.566
+      },
+      "censor_aware_ridge": {
+        "uncensored_mae": 13.704,
+        "uncensored_rmse": 17.049,
+        "uncensored_mape_pct": 22.44,
+        "uncensored_bias": 8.898,
+        "latent_demand_mae": 17.252,
+        "latent_demand_rmse": 21.807,
+        "censored_subset_mae": 23.896
+      },
+      "poisson_glm": {
+        "uncensored_mae": 12.308,
+        "uncensored_rmse": 15.95,
+        "uncensored_mape_pct": 19.48,
+        "uncensored_bias": 9.386,
+        "latent_demand_mae": 16.003,
+        "latent_demand_rmse": 20.938,
+        "censored_subset_mae": 22.955
+      }
+    },
+    "test": {
+      "baseline": {
+        "uncensored_mae": 15.463,
+        "uncensored_rmse": 19.156,
+        "uncensored_mape_pct": 25.51,
+        "uncensored_bias": 10.262,
+        "latent_demand_mae": 24.136,
+        "latent_demand_rmse": 32.179,
+        "censored_subset_mae": 35.7
+      },
+      "censor_aware_ridge": {
+        "uncensored_mae": 15.898,
+        "uncensored_rmse": 18.976,
+        "uncensored_mape_pct": 26.84,
+        "uncensored_bias": 13.453,
+        "latent_demand_mae": 22.384,
+        "latent_demand_rmse": 29.121,
+        "censored_subset_mae": 31.03
+      },
+      "poisson_glm": {
+        "uncensored_mae": 16.836,
+        "uncensored_rmse": 20.175,
+        "uncensored_mape_pct": 27.8,
+        "uncensored_bias": 14.115,
+        "latent_demand_mae": 22.012,
+        "latent_demand_rmse": 28.283,
+        "censored_subset_mae": 28.912
+      }
+    },
+    "selected_model": "poisson_glm",
+    "test_interval_80_coverage": 0.6167
+  },
+  "top_features": [
+    {
+      "feature": "item_slot_key__ITEM-02__breakfast",
+      "weight": -23.5328,
+      "abs_weight": 23.5328
+    },
+    {
+      "feature": "item_slot_key__ITEM-06__breakfast",
+      "weight": 17.8548,
+      "abs_weight": 17.8548
+    },
+    {
+      "feature": "item_id__ITEM-05",
+      "weight": -16.9599,
+      "abs_weight": 16.9599
+    },
+    {
+      "feature": "item_slot_key__ITEM-05__dinner",
+      "weight": -13.1638,
+      "abs_weight": 13.1638
+    },
+    {
+      "feature": "item_slot_key__ITEM-03__lunch",
+      "weight": -12.5673,
+      "abs_weight": 12.5673
+    },
+    {
+      "feature": "day_type__weekend",
+      "weight": -12.5227,
+      "abs_weight": 12.5227
+    },
+    {
+      "feature": "item_slot_key__ITEM-06__lunch",
+      "weight": -12.2991,
+      "abs_weight": 12.2991
+    },
+    {
+      "feature": "item_slot_key__ITEM-02__lunch",
+      "weight": 11.2333,
+      "abs_weight": 11.2333
+    },
+    {
+      "feature": "item_slot_key__ITEM-01__lunch",
+      "weight": 10.9717,
+      "abs_weight": 10.9717
+    },
+    {
+      "feature": "item_slot_key__ITEM-03__breakfast",
+      "weight": 10.9245,
+      "abs_weight": 10.9245
+    },
+    {
+      "feature": "day_type__weekday",
+      "weight": 10.7148,
+      "abs_weight": 10.7148
+    },
+    {
+      "feature": "item_id__ITEM-02",
+      "weight": -10.0074,
+      "abs_weight": 10.0074
+    }
+  ]
+}

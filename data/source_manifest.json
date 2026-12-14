@@ -1,0 +1,35 @@
+{
+  "dataset_name": "Campus North Canteen Daily Service Log & 2-Day Spot Count Dataset",
+  "project_code": "ML-05",
+  "source_type": "Transparent synthetic demand generator + 2-day structured observed spot counts (SRS Section 05 compliant)",
+  "license": "CC-BY-4.0 (Project Synthetic & Observational Educational Dataset)",
+  "permission_statement": "Generated transparently for ML-05 academic evaluation with explicit synthetic parameters in src/canteen_planner/data_generator.py; no personal student identifiers (PII) collected.",
+  "raw_files": [
+    {
+      "path": "data/raw/canteen_daily_log_raw.csv",
+      "description": "Unchanged 42-day (6-week) raw service log across 3 meal slots and 6 menu items with intentional schema noise, 2 documented disposals, 2 undocumented discrepancies, 1 unusual closure day, and 1 surprising demand shock day.",
+      "immutable": true
+    },
+    {
+      "path": "data/raw/observed_spot_counts.csv",
+      "description": "2 days of service-window spot counts recording stock-out timestamps and observed queue turnaways to verify right-censoring.",
+      "immutable": true
+    },
+    {
+      "path": "data/raw/event_calendar.csv",
+      "description": "Mentor-approved campus academic, exam, and event calendar aligned with service dates.",
+      "immutable": true
+    }
+  ],
+  "schema_minimum_fields": [
+    "service_date",
+    "meal_slot",
+    "item_id",
+    "units_prepared",
+    "units_sold",
+    "leftover_units",
+    "price_band",
+    "event_flag",
+    "day_type"
+  ]
+}

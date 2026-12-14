@@ -1,0 +1,43 @@
+service_date,day_of_week,day_type,exam_flag,event_flag,event_name,closure_flag,weather,temp_c,rain_flag
+2026-09-01,Tuesday,weekday,0,0,,0,pleasant,28.6,0
+2026-09-02,Wednesday,weekday,0,0,,0,pleasant,28.2,0
+2026-09-03,Thursday,weekday,0,0,,0,pleasant,26.9,0
+2026-09-04,Friday,weekday,0,1,Tech Club Freshers Mixer,0,pleasant,26.2,0
+2026-09-05,Saturday,weekend,0,0,,0,warm,29.6,0
+2026-09-06,Sunday,weekend,0,0,,0,warm,29.7,0
+2026-09-07,Monday,weekday,0,0,,0,pleasant,25.7,0
+2026-09-08,Tuesday,weekday,0,0,,0,pleasant,27.7,0
+2026-09-09,Wednesday,weekday,0,0,,0,pleasant,26.9,0
+2026-09-10,Thursday,weekday,0,0,,0,rainy,23.8,1
+2026-09-11,Friday,weekday,0,1,Department Coding Hackathon,0,pleasant,28.8,0
+2026-09-12,Saturday,weekend,0,0,,0,pleasant,28.1,0
+2026-09-13,Sunday,weekend,0,0,,0,pleasant,28.2,0
+2026-09-14,Monday,exam,1,0,,0,pleasant,26.7,0
+2026-09-15,Tuesday,exam,1,0,,0,pleasant,25.3,0
+2026-09-16,Wednesday,exam,1,0,,0,pleasant,24.7,0
+2026-09-17,Thursday,exam,1,0,,0,rainy,24.0,1
+2026-09-18,Friday,exam,1,0,,0,rainy,26.7,1
+2026-09-19,Saturday,weekend,0,1,Inter-Hostel Cultural Night,0,rainy,24.6,1
+2026-09-20,Sunday,weekend,0,0,,0,pleasant,26.0,0
+2026-09-21,Monday,closure,0,0,,1,pleasant,26.7,0
+2026-09-22,Tuesday,weekday,0,0,,0,warm,29.8,0
+2026-09-23,Wednesday,weekday,0,0,,0,pleasant,28.0,0
+2026-09-24,Thursday,weekday,0,0,,0,pleasant,24.7,0
+2026-09-25,Friday,weekday,0,0,,0,heavy_rain,24.2,1
+2026-09-26,Saturday,weekend,0,0,,0,pleasant,27.3,0
+2026-09-27,Sunday,weekend,0,0,,0,pleasant,26.7,0
+2026-09-28,Monday,weekday,0,1,Robotics Symposium,0,pleasant,27.4,0
+2026-09-29,Tuesday,weekday,0,0,,0,pleasant,27.5,0
+2026-09-30,Wednesday,weekday,0,0,,0,pleasant,24.7,0
+2026-10-01,Thursday,weekday,0,0,,0,pleasant,26.2,0
+2026-10-02,Friday,weekday,0,0,,0,pleasant,28.5,0
+2026-10-03,Saturday,weekend,0,1,Annual Sports Day,0,rainy,27.9,1
+2026-10-04,Sunday,weekend,0,0,,0,pleasant,25.9,0
+2026-10-05,Monday,exam,1,0,,0,pleasant,24.4,0
+2026-10-06,Tuesday,exam,1,0,,0,rainy,21.9,1
+2026-10-07,Wednesday,exam,1,0,,0,rainy,22.4,1
+2026-10-08,Thursday,exam,1,0,,0,pleasant,26.5,0
+2026-10-09,Friday,weekday,0,1,Post-Exam Campus Fest,0,pleasant,25.7,0
+2026-10-10,Saturday,weekend,0,0,,0,rainy,24.1,1
+2026-10-11,Sunday,weekend,0,0,,0,pleasant,24.7,0
+2026-10-12,Monday,weekday,0,0,,0,pleasant,23.9,0

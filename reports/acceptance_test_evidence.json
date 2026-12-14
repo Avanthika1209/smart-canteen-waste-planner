@@ -1,0 +1,37 @@
+{
+  "acceptance_tests": [
+    {
+      "case": "AT-01",
+      "condition": "Best-selling item (ITEM-04 Chicken Biryani) sells out early",
+      "censored_train_services": 31,
+      "mean_observed_sales": 90.1,
+      "mean_em_uncensored_target": 104.73,
+      "uplift_units": 14.64,
+      "passed": true
+    },
+    {
+      "case": "AT-02",
+      "condition": "Planned campus event cancelled (event_flag: 1 -> 0)",
+      "prep_with_event_units": 787,
+      "prep_cancelled_event_units": 671,
+      "delta_units": -116,
+      "passed": true
+    },
+    {
+      "case": "AT-03",
+      "condition": "Mentor changes shortage penalty multiplier (0.3x -> 2.5x)",
+      "low_penalty_prep_units": 656,
+      "high_penalty_prep_units": 693,
+      "low_penalty_exp_waste_inr": 1326.83,
+      "high_penalty_exp_waste_inr": 2160.45,
+      "low_penalty_exp_shortage_inr": 1195.83,
+      "high_penalty_exp_shortage_inr": 1297.64,
+      "passed": true
+    }
+  ],
+  "cleaning_reconciliation": {
+    "PASS": 626,
+    "PASS_WITH_DOCUMENTED_DISPOSAL": 2,
+    "DISCREPANCY": 2
+  }
+}

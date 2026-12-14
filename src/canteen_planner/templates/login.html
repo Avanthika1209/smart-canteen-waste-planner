@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | ML-05 Smart Canteen Food Waste Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="badge">PROJECT {{ variant.project_code }} · MODEL {{ model_version }}</div>
+    <h1>Smart Canteen Food Waste Planner</h1>
+    <p class="login-subtitle">{{ variant.variant_name }}</p>
+
+    {% if error %}
+    <div class="error-box" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}" class="login-form">
+      <label>
+        Username
+        <input type="text" name="username" placeholder="e.g. manager" required autocomplete="username" />
+      </label>
+      <label>
+        Password
+        <input type="password" name="password" placeholder="Enter password" required autocomplete="current-password" />
+      </label>
+      <button type="submit" class="btn-primary login-btn">Sign In to Planner</button>
+    </form>
+
+    <div class="demo-creds">
+      <strong>Evaluation Accounts:</strong>
+      <div><code>manager</code> / <code>canteen-mgr</code> (Canteen Kitchen Manager)</div>
+      <div><code>mentor</code> / <code>canteen-mentor</code> (Mentor / Evaluator)</div>
+    </div>
+
+    <p class="login-footer">
+      NFR-01 Notice: Decision-support tool only. No automated food-safety judgments.
+    </p>
+  </main>
+</body>
+</html>
